@@ -1,53 +1,206 @@
-@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
+/* ── Base ─────────────────────────────────────────────────────────── */
 @layer base {
   html {
-    scroll-behavior: smooth;
+    /* Lenis replaces CSS smooth-scroll */
+    overscroll-behavior: none;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
+
   body {
-    @apply font-sans text-navy bg-[#030014];
+    @apply bg-stone-50 text-stone-900 font-sans;
+    overscroll-behavior: none;
   }
-  h1, h2, h3, h4, h5, h6 {
+
+  h1, h2, h3 {
+    @apply font-display tracking-wide;
+  }
+
+  h4, h5, h6 {
     @apply font-serif;
   }
 }
 
-@layer utilities {
-  .animate-twinkle {
-    animation: twinkle 3s ease-in-out infinite;
+/* ── Components ───────────────────────────────────────────────────── */
+@layer components {
+  .section-label {
+    @apply text-xs font-bold tracking-[0.3em] text-gold-600 uppercase;
   }
-  .animate-float {
-    animation: float 15s ease-in-out infinite;
+
+  .section-title {
+    @apply text-3xl md:text-4xl lg:text-5xl font-display text-stone-900 leading-tight;
   }
-  .animate-orbit {
-    animation: orbit 40s linear infinite;
+
+  .section-subtitle {
+    @apply text-stone-500 text-base md:text-lg leading-relaxed font-serif;
   }
-  .animate-scroll-x {
-    animation: scroll-x 30s linear infinite;
+
+  .gold-line {
+    @apply w-12 h-0.5 bg-gradient-to-r from-gold-500 to-gold-300 rounded-full;
+  }
+
+  .btn-gold {
+    @apply inline-flex items-center gap-2 bg-gold-600 hover:bg-gold-700 text-white font-semibold px-7 py-3.5 rounded-full transition-all duration-300 shadow-gold hover:shadow-gold-lg hover:-translate-y-0.5;
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center gap-2 border border-stone-800 text-stone-800 hover:bg-stone-900 hover:text-white font-semibold px-7 py-3.5 rounded-full transition-all duration-300;
+  }
+
+  .card {
+    @apply bg-white rounded-2xl shadow-card border border-stone-100 overflow-hidden;
+  }
+
+  /* 3D depth perspective wrapper */
+  .perspective-wrap {
+    perspective: 1400px;
+    perspective-origin: 50% 40%;
   }
 }
 
+/* ── Utilities ────────────────────────────────────────────────────── */
+@layer utilities {
+  .animate-scroll-x {
+    animation: scroll-x 35s linear infinite;
+  }
+
+  .text-gold-gradient {
+    @apply text-transparent bg-clip-text;
+    background-image: linear-gradient(135deg, #C09B52 0%, #E8C97A 50%, #A67C35 100%);
+  }
+
+  .bg-gold-gradient {
+    background-image: linear-gradient(135deg, #C09B52 0%, #E8C97A 50%, #A67C35 100%);
+  }
+
+  .bg-marble {
+    background-image:
+      radial-gradient(ellipse at 20% 50%, rgba(192,155,82,0.04) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 20%, rgba(192,155,82,0.03) 0%, transparent 50%);
+  }
+
+  .section-spacing {
+    @apply py-20 lg:py-28;
+  }
+
+  /* GPU-accelerated transform hint */
+  .will-change-transform {
+    will-change: transform;
+  }
+
+  /* 3D preserve */
+  .preserve-3d {
+    transform-style: preserve-3d;
+  }
+}
+
+/* ── Scroll animations keyframes ─────────────────────────────────── */
 @keyframes scroll-x {
-  0% { transform: translateX(0); }
+  0%   { transform: translateX(0); }
   100% { transform: translateX(-50%); }
 }
 
-@keyframes twinkle {
-  0%, 100% { opacity: 0.2; transform: scale(0.8); }
-  50% { opacity: 1; transform: scale(1.2); }
+/* ── Lenis html class ─────────────────────────────────────────────── */
+html.lenis {
+  height: auto;
 }
 
-@keyframes float {
-  0%, 100% { transform: translateY(0) translateX(0); }
-  25% { transform: translateY(-20px) translateX(10px); }
-  50% { transform: translateY(-10px) translateX(-15px); }
-  75% { transform: translateY(15px) translateX(5px); }
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
 }
 
-@keyframes orbit {
-  0% { transform: rotate(0deg) translateX(150px) rotate(0deg); }
-  100% { transform: rotate(360deg) translateX(150px) rotate(-360deg); }
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis.lenis-scrolling iframe {
+  pointer-events: none;
+}
+
+/* ── 3D depth utilities ───────────────────────────────────────────── */
+
+/* Floating tile diamond shapes */
+.tile-float {
+  position: absolute;
+  pointer-events: none;
+  border-radius: 4px;
+  transform: rotate(45deg);
+  animation: float-tile 5s ease-in-out infinite;
+}
+
+/* Section depth — radial light source from top-center */
+.section-depth {
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(192,155,82,0.06) 0%, transparent 70%),
+    radial-gradient(ellipse at 0% 100%, rgba(192,155,82,0.03) 0%, transparent 50%);
+}
+
+/* Layered 3D card shadow utility */
+.shadow-depth {
+  box-shadow:
+    0 1px 2px rgba(28,25,23,0.04),
+    0 4px 10px rgba(28,25,23,0.06),
+    0 14px 32px rgba(28,25,23,0.07),
+    0 32px 64px rgba(28,25,23,0.04);
+  transition: box-shadow 0.35s ease;
+}
+.shadow-depth:hover {
+  box-shadow:
+    0 2px 4px rgba(28,25,23,0.05),
+    0 8px 20px rgba(28,25,23,0.09),
+    0 24px 56px rgba(28,25,23,0.11),
+    0 52px 96px rgba(28,25,23,0.06);
+}
+
+/* Glass panel with top-light shimmer */
+.glass-panel {
+  background: rgba(255,255,255,0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.9),
+    0 1px 2px rgba(28,25,23,0.04),
+    0 8px 24px rgba(28,25,23,0.08);
+  border: 1px solid rgba(255,255,255,0.6);
+}
+
+/* Gold shimmer top edge — suggests a light source above */
+.gold-edge {
+  position: relative;
+}
+.gold-edge::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 10%;
+  right: 10%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(192,155,82,0.5), transparent);
+  border-radius: 0 0 4px 4px;
+}
+
+/* ── WhatsApp portal ping (lives on document.body, outside Tailwind) ── */
+@keyframes ping {
+  75%, 100% { transform: scale(2); opacity: 0; }
+}
+
+/* ── Custom scrollbar ─────────────────────────────────────────────── */
+::-webkit-scrollbar       { width: 5px; }
+::-webkit-scrollbar-track { background: #F5F5F4; }
+::-webkit-scrollbar-thumb { background: linear-gradient(180deg, #C09B52, #A67C35); border-radius: 3px; }
+
+/* ── Selection ────────────────────────────────────────────────────── */
+::selection {
+  background-color: rgba(192, 155, 82, 0.22);
+  color: #1C1917;
 }

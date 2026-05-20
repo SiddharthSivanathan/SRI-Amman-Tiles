@@ -1,65 +1,88 @@
 import React from 'react';
+import { motion } from 'framer-motion';
 import { CheckCircle2, ShieldCheck, Gem, HeartHandshake, Zap, Trophy } from 'lucide-react';
+import ScrollReveal3D from './ScrollReveal3D';
+import TiltCard from './TiltCard';
 
-const allReasons = [
-  { text: 'Complete building solution under one roof', icon: <ShieldCheck size={20} /> },
-  { text: 'Warm welcoming of every Customer', icon: <HeartHandshake size={20} /> },
-  { text: 'Clean and clear showroom display', icon: <Gem size={20} /> },
-  { text: 'Timely service', icon: <Zap size={20} /> },
-  { text: 'Futuristic designs at best rates', icon: <Trophy size={20} /> },
-  { text: 'Listening to the customers', icon: <CheckCircle2 size={20} /> },
-  { text: 'Well experienced staffs', icon: <CheckCircle2 size={20} /> },
-  { text: 'Pleasant Experience', icon: <HeartHandshake size={20} /> },
-  { text: 'Excellent customer support', icon: <ShieldCheck size={20} /> },
-  { text: 'Ready to give more than business', icon: <CheckCircle2 size={20} /> },
-  { text: 'Direct factory billing for best prices', icon: <Gem size={20} /> },
-  { text: 'Free consultation for designs', icon: <CheckCircle2 size={20} /> },
-  { text: 'Value for the money', icon: <Trophy size={20} /> },
-  { text: 'Labour arrangements available', icon: <ShieldCheck size={20} /> },
-  { text: 'Free delivery service', icon: <Zap size={20} /> },
+const reasons = [
+  { text: 'Complete building solution under one roof',         icon: ShieldCheck },
+  { text: 'Warm welcoming of every customer',                 icon: HeartHandshake },
+  { text: 'Clean and clear showroom display',                 icon: Gem },
+  { text: 'Timely service and delivery',                      icon: Zap },
+  { text: 'Futuristic designs at best rates',                 icon: Trophy },
+  { text: 'Listening to the customers always',                icon: CheckCircle2 },
+  { text: 'Well experienced & knowledgeable staff',           icon: CheckCircle2 },
+  { text: 'Pleasant showroom experience',                     icon: HeartHandshake },
+  { text: 'Excellent post-purchase customer support',         icon: ShieldCheck },
+  { text: 'Ready to go beyond business for you',              icon: CheckCircle2 },
+  { text: 'Direct factory billing for best prices',           icon: Gem },
+  { text: 'Free consultation for design selection',           icon: CheckCircle2 },
+  { text: 'Great value for money on every purchase',          icon: Trophy },
+  { text: 'Labour arrangements available on request',         icon: ShieldCheck },
+  { text: 'Free delivery service for local orders',           icon: Zap },
 ];
-const WhyChooseUs = () => {
-  return (
-    <section className="py-24 lg:py-32 bg-transparent relative overflow-hidden">
-      {/* Background decorations */}
-      <div className="absolute top-0 right-0 w-64 h-64 bg-white/5 rounded-full blur-3xl transform translate-x-1/2 -translate-y-1/2"></div>
-      <div className="absolute bottom-0 left-0 w-80 h-80 bg-white/5 rounded-full blur-3xl transform -translate-x-1/3 translate-y-1/3"></div>
 
-      <div className="container mx-auto px-4 md:px-6 relative z-10">
+const WhyChooseUs = () => (
+  <section className="section-spacing bg-cream bg-marble relative overflow-hidden">
+    {/* Depth-layered floating tile shapes */}
+    <div className="absolute top-12 left-10 w-16 h-16 border border-gold-300/25 rounded-lg animate-float-tile opacity-50 pointer-events-none" />
+    <div className="absolute top-8 right-12 w-10 h-10 border border-gold-400/20 rounded-md animate-float-tile-alt opacity-40 pointer-events-none" style={{ animationDelay: '1.5s' }} />
+    <div className="absolute top-[40%] left-4 w-8 h-8 border border-stone-300/40 rounded-sm animate-float-shape opacity-35 pointer-events-none" style={{ animationDelay: '3s' }} />
+    <div className="absolute bottom-16 right-10 w-20 h-20 border border-gold-200/30 rounded-xl animate-float-tile-lg opacity-40 pointer-events-none" style={{ animationDelay: '0.8s' }} />
+    <div className="absolute bottom-32 left-8 w-6 h-6 bg-gold-200/30 rounded animate-float-tile opacity-50 pointer-events-none" style={{ animationDelay: '2.2s' }} />
+    {/* Depth light cone from top */}
+    <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[400px] bg-gradient-to-b from-gold-100/20 to-transparent pointer-events-none rounded-full blur-3xl" />
+
+    <div className="max-w-7xl mx-auto px-5 md:px-10 lg:px-16">
+
+      {/* Header */}
+      <ScrollReveal3D direction="up" delay={0}>
         <div className="text-center mb-16">
-          <p className="text-sm font-bold tracking-widest text-white/50 uppercase mb-3">Our Commitment</p>
-          <h2
-            className="text-4xl md:text-5xl font-medium tracking-tight text-transparent bg-clip-text inline-block"
-            style={{ backgroundImage: 'linear-gradient(144.5deg, #FFFFFF 28%, rgba(0, 0, 0, 0) 115%)' }}
-          >
-            Why Sri Amman Tiles?
-          </h2>
-          <div className="mt-6 w-24 h-1.5 bg-gradient-to-r from-white/20 to-white/60 mx-auto rounded-full"></div>
+          <span className="section-label">Our Commitment</span>
+          <h2 className="section-title mt-3 mb-4">Why Choose Sri Amman Tiles?</h2>
+          <div className="gold-line mx-auto mb-4" />
+          <p className="section-subtitle max-w-xl mx-auto">
+            We go beyond selling products — we deliver trust, quality, and lasting value with every project.
+          </p>
         </div>
+      </ScrollReveal3D>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 max-w-6xl mx-auto">
-          {allReasons.map((reason, i) => (
-            <div
-              key={i}
-              className="group bg-white/5 p-6 rounded-2xl shadow-[0_0_15px_rgba(255,255,255,0.05)] hover:bg-white/10 hover:border-white/20 hover:-translate-y-1 transition-all duration-300 border border-white/10 flex items-start space-x-4 relative overflow-hidden backdrop-blur-sm"
-            >
-              {/* Subtle hover gradient on the left edge */}
-              <div className="absolute top-0 left-0 w-1 h-full bg-white transform scale-y-0 group-hover:scale-y-100 transition-transform duration-300 origin-bottom"></div>
+      {/* Cards grid – each card is a 3D tilt with staggered entrance */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 perspective-wrap">
+        {reasons.map((r, i) => {
+          const Icon = r.icon;
+          return (
+            <TiltCard key={i} intensity={8} lift={6}>
+              <motion.div
+                initial={{ opacity: 0, y: 50, rotateX: 24, scale: 0.88 }}
+                whileInView={{ opacity: 1, y: 0, rotateX: 0, scale: 1 }}
+                viewport={{ once: true, margin: '-60px' }}
+                transition={{
+                  delay: (i % 3) * 0.07 + Math.floor(i / 3) * 0.05,
+                  duration: 0.75,
+                  ease: [0.16, 1, 0.3, 1],
+                }}
+                style={{ transformPerspective: 900 }}
+                className="group bg-white hover:bg-gold-50 border border-stone-100 hover:border-gold-200 rounded-xl p-5 flex items-start gap-4 transition-all duration-300 cursor-default shadow-depth relative overflow-hidden h-full"
+              >
+                {/* Gold top shimmer — light from above */}
+                <div className="absolute top-0 left-4 right-4 h-px bg-gradient-to-r from-transparent via-gold-300/40 to-transparent group-hover:via-gold-500/60 transition-all duration-400" />
+                {/* Gold left accent */}
+                <div className="absolute left-0 top-0 w-0.5 h-0 group-hover:h-full bg-gold-500 transition-all duration-500 rounded-r-full" />
 
-              <div className="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center shrink-0 group-hover:bg-white/20 transition-colors duration-300 text-white">
-                {reason.icon}
-              </div>
-              <div className="flex-1 mt-2">
-                <h4 className="text-white/80 font-semibold text-sm md:text-base leading-snug group-hover:text-white transition-colors duration-300">
-                  {reason.text}
-                </h4>
-              </div>
-            </div>
-          ))}
-        </div>
+                <div className="w-10 h-10 rounded-xl bg-stone-50 group-hover:bg-gold-100 border border-stone-100 group-hover:border-gold-200 flex items-center justify-center shrink-0 transition-all duration-300">
+                  <Icon size={18} className="text-stone-400 group-hover:text-gold-600 transition-colors duration-300" strokeWidth={1.5} />
+                </div>
+                <p className="text-stone-700 group-hover:text-stone-900 font-medium text-sm leading-relaxed mt-1 transition-colors duration-300">
+                  {r.text}
+                </p>
+              </motion.div>
+            </TiltCard>
+          );
+        })}
       </div>
-    </section>
-  );
-};
+    </div>
+  </section>
+);
 
 export default WhyChooseUs;

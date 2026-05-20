@@ -1,83 +1,52 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { Gem, Tags, LayoutGrid, Headset } from 'lucide-react';
+import ScrollReveal3D from './ScrollReveal3D';
+import TiltCard from './TiltCard';
 
-const FeatureStrip = () => {
-  const features = [
-    {
-      title: "Premium Quality",
-      subtitle: "World-class materials",
-      icon: <Gem className="w-6 h-6 text-yellow-500" strokeWidth={1.5} />,
-    },
-    {
-      title: "Affordable Pricing",
-      subtitle: "Best market rates",
-      icon: <Tags className="w-6 h-6 text-yellow-500" strokeWidth={1.5} />,
-    },
-    {
-      title: "100+ Designs",
-      subtitle: "Exclusive collections",
-      icon: <LayoutGrid className="w-6 h-6 text-yellow-500" strokeWidth={1.5} />,
-    },
-    {
-      title: "Expert Assistance",
-      subtitle: "Dedicated support team",
-      icon: <Headset className="w-6 h-6 text-yellow-500" strokeWidth={1.5} />,
-    }
-  ];
+const features = [
+  { title: 'Premium Quality',    subtitle: 'World-class materials',   icon: Gem },
+  { title: 'Affordable Pricing', subtitle: 'Direct factory rates',    icon: Tags },
+  { title: '100+ Designs',       subtitle: 'Exclusive collections',   icon: LayoutGrid },
+  { title: 'Expert Assistance',  subtitle: 'Dedicated support team',  icon: Headset },
+];
 
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.1,
-      }
-    }
-  };
-
-  const itemVariants = {
-    hidden: { opacity: 0, y: 20 },
-    visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" } }
-  };
-
-  return (
-    <section className="relative w-full z-20 -mt-24 md:-mt-32 lg:-mt-40 mb-12 px-4 md:px-10 lg:px-[120px]">
-      <motion.div 
-        className="w-full max-w-7xl mx-auto bg-black/40 backdrop-blur-xl border border-white/10 rounded-2xl shadow-[0_8px_32px_rgba(0,0,0,0.5)] overflow-hidden"
-        variants={containerVariants}
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true, margin: "-50px" }}
-      >
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-white/10">
-          {features.map((feature, index) => (
-            <motion.div
-              key={index}
-              variants={itemVariants}
-              className="flex items-center gap-4 p-6 md:p-8 group cursor-pointer relative overflow-hidden"
+const FeatureStrip = () => (
+  <section className="relative z-10 -mt-16 px-4 md:px-8 lg:px-16 mb-4">
+    <ScrollReveal3D direction="up" delay={0.1}>
+      <div className="max-w-6xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-0 bg-white rounded-2xl shadow-card-lg border border-stone-100 overflow-hidden">
+        {features.map((f, i) => {
+          const Icon = f.icon;
+          return (
+            <TiltCard
+              key={i}
+              intensity={6}
+              lift={4}
+              className={`${i < features.length - 1 ? 'border-b sm:border-b-0 lg:border-r border-stone-100' : ''} ${i === 1 ? 'sm:border-r border-stone-100' : ''}`}
             >
-              {/* Hover Glow Effect */}
-              <div className="absolute inset-0 bg-gradient-to-br from-yellow-500/0 to-yellow-500/0 group-hover:from-yellow-500/5 group-hover:to-transparent transition-all duration-500"></div>
-              
-              <div className="relative z-10 flex items-center justify-center w-12 h-12 rounded-full bg-white/5 border border-white/10 group-hover:scale-110 group-hover:shadow-[0_0_15px_rgba(234,179,8,0.3)] transition-all duration-300">
-                {feature.icon}
-              </div>
-              
-              <div className="relative z-10 flex flex-col">
-                <h3 className="text-white font-serif font-bold text-[15px] md:text-[17px] tracking-wide group-hover:text-yellow-400 transition-colors duration-300">
-                  {feature.title}
-                </h3>
-                <p className="text-white/60 text-xs md:text-sm font-medium mt-1">
-                  {feature.subtitle}
-                </p>
-              </div>
-            </motion.div>
-          ))}
-        </div>
-      </motion.div>
-    </section>
-  );
-};
+              <motion.div
+                initial={{ opacity: 0, x: -20 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: 0.15 + i * 0.1, duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+                className="group flex items-center gap-4 p-6 lg:p-8 cursor-default hover:bg-gold-50 transition-colors duration-300 h-full"
+              >
+                <div className="w-12 h-12 rounded-xl bg-gold-50 border border-gold-100 flex items-center justify-center shrink-0 group-hover:bg-gold-100 group-hover:border-gold-200 transition-all duration-300">
+                  <Icon size={22} className="text-gold-600" strokeWidth={1.5} />
+                </div>
+                <div>
+                  <h3 className="font-semibold text-stone-900 text-sm md:text-base group-hover:text-gold-700 transition-colors duration-300">
+                    {f.title}
+                  </h3>
+                  <p className="text-stone-400 text-xs md:text-sm mt-0.5 font-sans">{f.subtitle}</p>
+                </div>
+              </motion.div>
+            </TiltCard>
+          );
+        })}
+      </div>
+    </ScrollReveal3D>
+  </section>
+);
 
 export default FeatureStrip;

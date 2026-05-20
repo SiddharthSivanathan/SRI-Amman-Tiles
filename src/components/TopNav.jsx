@@ -1,152 +1,257 @@
-import React, { useState } from 'react';
-import { Menu, X } from 'lucide-react';
-import { motion, AnimatePresence } from 'framer-motion';
+import React, { useState, useRef } from 'react';
+import { Menu, X, Phone } from 'lucide-react';
+import { motion, AnimatePresence, useScroll, useMotionValueEvent } from 'framer-motion';
+import { scrollTo } from '../hooks/useLenis';
+
+const FbIcon = () => (
+  <svg viewBox="0 0 24 24" fill="currentColor" className="w-5 h-5">
+    <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+  </svg>
+);
+
+const IgIcon = () => (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-5 h-5">
+    <rect width="20" height="20" x="2" y="2" rx="5" ry="5"/>
+    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+    <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/>
+  </svg>
+);
 
 const TopNav = ({ activePage, setActivePage }) => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [scrolled, setScrolled]   = useState(false);
+  const [navHidden, setNavHidden] = useState(false);
+  const lastY = useRef(0);
+
+  // useScroll from Framer Motion works correctly with Lenis
+  const { scrollY } = useScroll();
+
+  useMotionValueEvent(scrollY, 'change', (latest) => {
+    const prev = lastY.current;
+
+    if (latest < 80) {
+      // Always visible at the very top
+      setNavHidden(false);
+    } else if (latest > prev + 6) {
+      // Scrolling DOWN — hide
+      setNavHidden(true);
+      setIsMobileMenuOpen(false);
+    } else if (latest < prev - 6) {
+      // Scrolling UP — reveal
+      setNavHidden(false);
+    }
+
+    setScrolled(latest > 40);
+    lastY.current = latest;
+  });
 
   const handleNavClick = (page, sectionId) => {
     setActivePage(page);
-    setIsMobileMenuOpen(false); // Close mobile menu if open
-    
+    setIsMobileMenuOpen(false);
     if (sectionId) {
-      setTimeout(() => {
-        const element = document.getElementById(sectionId);
-        if (element) {
-          element.scrollIntoView({ behavior: 'smooth' });
-        }
-      }, 100);
+      setTimeout(() => scrollTo(`#${sectionId}`, { duration: 1.4 }), 120);
     } else {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      setTimeout(() => scrollTo(0, { duration: 1.2 }), 60);
     }
   };
 
   const navLinks = [
-    { name: 'HOME', page: 'home', sectionId: null },
-    { name: 'ABOUT US', page: 'about', sectionId: null },
-    { name: 'PRODUCTS', page: 'home', sectionId: 'products' },
-    { name: 'GALLERY', page: 'gallery', sectionId: null },
-    { name: 'REVIEWS', page: 'testimonials', sectionId: null },
-    { name: 'CONTACT US', page: 'home', sectionId: 'contact' },
+    { name: 'Home',     page: 'home',         sectionId: null },
+    { name: 'About Us', page: 'about',        sectionId: null },
+    { name: 'Products', page: 'home',         sectionId: 'products' },
+    { name: 'Gallery',  page: 'gallery',      sectionId: null },
+    { name: 'Reviews',  page: 'testimonials', sectionId: null },
+    { name: 'Contact',  page: 'home',         sectionId: 'contact' },
   ];
 
+  const isActive = (item) =>
+    activePage === item.page &&
+    ['gallery', 'testimonials', 'about'].includes(item.page);
+
   return (
-    <nav className="fixed top-0 left-0 w-full z-[100] bg-[#04060b]/80 backdrop-blur-md border-b border-white/5 transition-all duration-300">
-      <div className="flex items-center justify-between px-6 md:px-[120px] py-[15px]">
+    <motion.nav
+      animate={{ y: navHidden ? '-110%' : '0%' }}
+      transition={{ duration: 0.42, ease: [0.16, 1, 0.3, 1] }}
+      className={`fixed top-0 left-0 w-full z-[100] transition-colors duration-500 ${
+        scrolled
+          ? 'bg-white/95 backdrop-blur-md shadow-soft border-b border-stone-100'
+          : 'bg-white/80 backdrop-blur-sm'
+      }`}
+    >
+      <div className="flex items-center justify-between px-5 md:px-10 lg:px-16 h-[72px]">
+
         {/* Logo */}
-        <div 
-          className="flex items-center gap-4 cursor-pointer group z-50"
+        <button
           onClick={() => handleNavClick('home', null)}
+          className="flex items-center gap-3 group"
         >
-          <div className="bg-white rounded-t-full rounded-b-sm overflow-hidden flex items-end justify-center shadow-[0_0_15px_rgba(255,255,255,0.2)]">
-            <img 
-              src="/logo.png" 
-              alt="Sri Amman Tiles Logo" 
-              className="h-10 md:h-14 w-auto object-contain group-hover:scale-105 transition-transform duration-300 transform origin-bottom"
-              onError={(e) => {
-                e.target.style.display = 'none';
+          <div
+            className="relative w-16 h-16 rounded-2xl overflow-hidden flex items-center justify-center transition-all duration-300 group-hover:scale-105"
+            style={{
+              background: 'linear-gradient(145deg, #fffdf5 0%, #fff9e6 60%, #fff3cc 100%)',
+              boxShadow: '0 0 0 2px #C09B52, 0 0 0 4px rgba(192,155,82,0.18), 0 6px 24px rgba(192,155,82,0.30), 0 12px 40px rgba(28,25,23,0.12)',
+            }}
+          >
+            <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-gold-400 to-transparent" />
+            <img
+              src="/logo.png"
+              alt="Sri Amman Tiles"
+              className="w-full h-full object-contain"
+              style={{
+                filter: 'brightness(1.25) saturate(2) contrast(1.12) drop-shadow(0 2px 6px rgba(192,155,82,0.45))',
+                padding: '2px',
               }}
+              onError={(e) => { e.target.style.display = 'none'; }}
             />
           </div>
-          <div className="flex flex-col text-white">
-            <span className="text-xl md:text-2xl font-bold font-serif leading-tight">Sri Amman Tiles</span>
-            <span className="text-xs md:text-sm font-tamil text-white/70 font-medium">ஸ்ரீ அம்மன் டைல்ஸ்</span>
+          <div className="flex flex-col leading-none gap-1">
+            <span
+              className="font-display font-bold uppercase tracking-[0.16em] text-transparent bg-clip-text"
+              style={{
+                fontSize: '15px',
+                backgroundImage: 'linear-gradient(135deg, #85602A 0%, #C09B52 35%, #E8C97A 60%, #A67C35 100%)',
+                filter: 'drop-shadow(0 1px 2px rgba(192,155,82,0.25))',
+              }}
+            >
+              Sri Amman Tiles
+            </span>
+            <span className="text-[10px] font-tamil text-gold-500 font-medium tracking-widest">
+            </span>
           </div>
-        </div>
+        </button>
 
-        {/* Desktop Nav Links */}
-        <div className="hidden lg:flex items-center gap-[30px]">
+        {/* Desktop nav links */}
+        <div className="hidden lg:flex items-center gap-8">
           {navLinks.map((item) => (
-            <button 
-              key={item.name} 
+            <button
+              key={item.name}
               onClick={() => handleNavClick(item.page, item.sectionId)}
-              className={`text-[14px] font-medium transition-colors ${
-                activePage === item.page && (item.name === 'GALLERY' || item.name === 'REVIEWS' || item.name === 'ABOUT US') 
-                  ? 'text-yellow-400' 
-                  : 'text-white hover:text-white/80'
+              className={`relative text-sm font-medium transition-colors duration-200 group ${
+                isActive(item) ? 'text-gold-600' : 'text-stone-600 hover:text-stone-900'
               }`}
             >
               {item.name}
+              <span className={`absolute -bottom-1 left-0 h-0.5 bg-gold-500 rounded-full transition-all duration-300 ${
+                isActive(item) ? 'w-full' : 'w-0 group-hover:w-full'
+              }`} />
             </button>
           ))}
         </div>
 
-        {/* Desktop Right Side (CTA) */}
-        <div className="hidden lg:flex items-center gap-6">
-          <button 
-            onClick={() => handleNavClick('home', 'contact')}
-            className="relative group rounded-full p-[0.6px] bg-white/30 overflow-hidden"
+        {/* Desktop CTA */}
+        <div className="hidden lg:flex items-center gap-4">
+          <a
+            href="tel:+919942379987"
+            className="flex items-center gap-2 text-sm text-stone-600 hover:text-gold-600 transition-colors font-medium"
           >
-            <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[60%] h-[10px] bg-white/50 blur-md rounded-full"></div>
-            <div className="relative bg-black rounded-full px-[29px] py-[11px]">
-              <span className="text-white text-[14px] font-medium">Contact Us</span>
-            </div>
+            <Phone size={14} />
+            +91 99423 79987
+          </a>
+          {/* WhatsApp nav link */}
+          <a
+            href="https://wa.me/919942379987"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center gap-2 text-sm font-semibold text-[#25D366] hover:text-[#1da851] transition-colors"
+            title="Chat on WhatsApp"
+          >
+            <svg viewBox="0 0 24 24" fill="currentColor" className="w-4 h-4">
+              <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+            </svg>
+            WhatsApp
+          </a>
+          <button
+            onClick={() => handleNavClick('home', 'contact')}
+            className="btn-gold text-sm"
+          >
+            Visit Showroom
           </button>
         </div>
 
-        {/* Mobile Hamburger Menu Icon */}
-        <button 
-          className="lg:hidden text-white z-50 p-2"
+        {/* Mobile hamburger */}
+        <button
+          className="lg:hidden p-2 rounded-lg text-stone-700 hover:bg-stone-100 transition-colors"
           onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+          aria-label="Toggle menu"
         >
-          {isMobileMenuOpen ? <X size={28} /> : <Menu size={28} />}
+          {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
         </button>
       </div>
 
-      {/* Mobile Menu Overlay */}
+      {/* Mobile menu */}
       <AnimatePresence>
         {isMobileMenuOpen && (
           <motion.div
-            initial={{ opacity: 0, y: -20 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -20 }}
-            transition={{ duration: 0.3 }}
-            className="fixed inset-0 top-[75px] bg-[#04060b] z-40 flex flex-col px-6 py-8 h-[calc(100vh-75px)] overflow-y-auto"
+            initial={{ opacity: 0, y: -10, scaleY: 0.95 }}
+            animate={{ opacity: 1, y: 0, scaleY: 1 }}
+            exit={{ opacity: 0, y: -10, scaleY: 0.95 }}
+            transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
+            className="lg:hidden absolute top-full left-0 w-full bg-white border-b border-stone-100 shadow-card-lg px-5 py-6 flex flex-col gap-1 origin-top"
           >
-            <div className="flex flex-col gap-6 items-center w-full mt-4">
-              {navLinks.map((item) => (
-                <button 
-                  key={item.name} 
-                  onClick={() => handleNavClick(item.page, item.sectionId)}
-                  className={`text-xl font-medium tracking-wide transition-colors ${
-                    activePage === item.page && (item.name === 'GALLERY' || item.name === 'REVIEWS' || item.name === 'ABOUT US') 
-                      ? 'text-yellow-400' 
-                      : 'text-white hover:text-white/80'
-                  }`}
-                >
-                  {item.name}
-                </button>
-              ))}
-
-              <div className="w-16 h-[1px] bg-white/20 my-4"></div>
-
-              {/* Mobile Socials */}
-              <div className="flex items-center gap-8 mb-6">
-                <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" className="text-white/70 hover:text-white transition-colors">
-                  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
-                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
-                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
-                  </svg>
-                </a>
-                <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" className="text-white/70 hover:text-white transition-colors">
-                  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
-                  </svg>
-                </a>
-              </div>
-
-              <button 
-                onClick={() => handleNavClick('home', 'contact')}
-                className="w-full max-w-[250px] py-4 bg-white text-black font-semibold rounded-full mt-4"
+            {navLinks.map((item) => (
+              <button
+                key={item.name}
+                onClick={() => handleNavClick(item.page, item.sectionId)}
+                className={`text-left px-4 py-3 rounded-xl text-base font-medium transition-colors ${
+                  isActive(item)
+                    ? 'bg-gold-50 text-gold-700'
+                    : 'text-stone-700 hover:bg-stone-50 hover:text-stone-900'
+                }`}
               >
-                Contact Us
+                {item.name}
+              </button>
+            ))}
+            {/* WhatsApp in mobile menu */}
+            <a
+              href="https://wa.me/919942379987"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-3 px-4 py-3 rounded-xl text-base font-semibold text-[#25D366] hover:bg-green-50 transition-colors"
+            >
+              <svg viewBox="0 0 24 24" fill="currentColor" className="w-5 h-5">
+                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+              </svg>
+              Chat on WhatsApp
+            </a>
+
+            {/* Social icons row */}
+            <div className="px-4 py-3 flex items-center gap-3">
+              <span className="text-xs text-stone-400 font-medium uppercase tracking-widest mr-1">Follow Us</span>
+              <a
+                href="https://www.facebook.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Facebook"
+                className="w-10 h-10 rounded-xl bg-[#1877F2]/10 hover:bg-[#1877F2] text-[#1877F2] hover:text-white flex items-center justify-center transition-all duration-200"
+              >
+                <FbIcon />
+              </a>
+              <a
+                href="https://www.instagram.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Instagram"
+                className="w-10 h-10 rounded-xl hover:text-white flex items-center justify-center transition-all duration-200"
+                style={{ background: 'rgba(225,48,108,0.10)', color: '#E1306C' }}
+                onMouseEnter={e => { e.currentTarget.style.background = 'linear-gradient(135deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888)'; e.currentTarget.style.color = '#fff'; }}
+                onMouseLeave={e => { e.currentTarget.style.background = 'rgba(225,48,108,0.10)'; e.currentTarget.style.color = '#E1306C'; }}
+              >
+                <IgIcon />
+              </a>
+            </div>
+
+            <div className="mt-3 pt-4 border-t border-stone-100">
+              <button
+                onClick={() => handleNavClick('home', 'contact')}
+                className="btn-gold w-full justify-center text-sm"
+              >
+                Visit Showroom
               </button>
             </div>
           </motion.div>
         )}
       </AnimatePresence>
-    </nav>
+    </motion.nav>
   );
 };
 

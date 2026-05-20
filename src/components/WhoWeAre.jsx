@@ -1,94 +1,141 @@
 import React from 'react';
-import { CheckCircle2 } from 'lucide-react';
+import { motion } from 'framer-motion';
+import { CheckCircle2, ArrowRight } from 'lucide-react';
+import ScrollReveal3D from './ScrollReveal3D';
+import TiltCard from './TiltCard';
+import { scrollTo } from '../hooks/useLenis';
 
-const WhoWeAre = () => {
-  return (
-    <section id="about" className="py-[120px] bg-transparent text-white relative">
-      <div className="container mx-auto px-4 md:px-6">
-        <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+const stats = [
+  { number: '15+',   label: 'Years of Service' },
+  { number: '100+',  label: 'Tile Designs' },
+  { number: '1,000+', label: 'Orders Completed' },
+  { number: '5,000+', label: 'Trusted Clients' },
+];
 
-          {/* Image */}
-          <div className="relative group overflow-hidden rounded-2xl shadow-xl w-full h-[400px] md:h-[500px]">
-            <div className="absolute inset-0 bg-white/5 rounded-2xl transform translate-x-4 translate-y-4 transition-transform group-hover:translate-x-6 group-hover:translate-y-6 -z-10"></div>
-            <img
-              src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&q=80&w=1000"
-              alt="Sri Amman Tiles Showroom Exterior"
-              className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-            />
-            {/* Glowing Sign Overlay */}
-            <div className="absolute top-8 left-1/2 -translate-x-1/2 w-[90%] text-center bg-black/40 backdrop-blur-sm py-3 px-6 rounded-xl border border-white/20 shadow-[0_0_20px_rgba(255,255,255,0.2)]">
-              <h2 className="text-2xl md:text-3xl font-bold text-white tracking-wider" style={{ textShadow: '0 0 10px rgba(255,255,255,0.5), 0 0 20px rgba(255,255,255,0.3)' }}>
-                SRI AMMAN TILES
-              </h2>
-            </div>
+const highlights = [
+  'Started with a vision to eliminate long-distance travel for quality materials.',
+  'Direct billing from factories ensuring the best pricing for our customers.',
+  'A complete building solution under one roof.',
+];
 
-            {/* Decorative Element */}
-            <div className="absolute -bottom-2 -left-2 bg-white/10 backdrop-blur-md p-4 rounded-xl shadow-lg border border-white/20 z-10">
-              <div className="bg-white/20 w-16 h-16 rounded-full flex items-center justify-center">
-                <span className="font-bold text-2xl text-white">15+</span>
+const WhoWeAre = () => (
+  <section id="about" className="section-spacing bg-white relative overflow-hidden section-depth">
+    {/* Background floating tile shapes */}
+    <div className="absolute top-10 right-8 w-20 h-20 border border-gold-200/40 rounded-lg animate-float-tile opacity-60 pointer-events-none" />
+    <div className="absolute top-28 right-16 w-10 h-10 border border-gold-300/25 rounded-md animate-float-tile-alt opacity-50 pointer-events-none" style={{ animationDelay: '2s' }} />
+    <div className="absolute bottom-20 left-6 w-14 h-14 border border-stone-200/60 rounded-md animate-float-shape opacity-40 pointer-events-none" style={{ animationDelay: '1s' }} />
+    <div className="absolute bottom-40 left-20 w-6 h-6 bg-gold-100/50 rounded animate-float-tile opacity-60 pointer-events-none" style={{ animationDelay: '3s' }} />
+
+    <div className="max-w-7xl mx-auto px-5 md:px-10 lg:px-16">
+      <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+
+        {/* Image – slides in from left with 3D depth */}
+        <ScrollReveal3D direction="left" delay={0}>
+          <div className="relative">
+            {/* Main image with 3D tilt */}
+            <TiltCard intensity={7} lift={12}>
+              <div className="relative rounded-2xl overflow-hidden shadow-card-lg aspect-[4/5]">
+                <img
+                  src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&q=80&w=800"
+                  alt="Sri Amman Tiles Showroom"
+                  className="w-full h-full object-cover"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-stone-900/60 via-transparent to-transparent" />
+                <div className="absolute bottom-6 left-6 right-6 glass-panel rounded-xl p-4">
+                  {/* Top shimmer inside glass card */}
+                  <div className="absolute top-0 left-6 right-6 h-px bg-gradient-to-r from-transparent via-gold-300/60 to-transparent" />
+                  <p className="font-display text-stone-900 text-lg font-semibold">SRI AMMAN TILES</p>
+                  <p className="text-stone-500 text-xs mt-0.5 font-sans">Melur, Tamil Nadu – Est. 2009</p>
+                </div>
               </div>
-              <p className="text-xs font-semibold text-center mt-2 text-white/80">Years of Trust</p>
-            </div>
-          </div>
+            </TiltCard>
 
-          {/* Content */}
-          <div className="max-w-xl">
-            <h2
-              className="text-3xl md:text-4xl font-medium mb-6 uppercase tracking-tight text-transparent bg-clip-text"
-              style={{ backgroundImage: 'linear-gradient(144.5deg, #FFFFFF 28%, rgba(0, 0, 0, 0) 115%)' }}
+            {/* Floating stat card */}
+            <motion.div
+              initial={{ opacity: 0, scale: 0.6, rotateY: -20 }}
+              whileInView={{ opacity: 1, scale: 1, rotateY: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.5, duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+              style={{ transformPerspective: 800 }}
+              className="absolute -top-6 -right-6 bg-stone-900 text-white rounded-2xl p-5 shadow-float hidden md:block gold-edge"
             >
-              OUR BRIEF DESCRIPTION
-            </h2>
+              {/* Gold top-edge shimmer */}
+              <div className="absolute top-0 left-6 right-6 h-px bg-gradient-to-r from-transparent via-gold-400/60 to-transparent" />
+              <div className="text-3xl font-display font-bold text-gold-400">15+</div>
+              <div className="text-xs text-stone-400 mt-1 tracking-wide uppercase">Years of Trust</div>
+            </motion.div>
 
-            <p className="text-white/70 mb-6 leading-relaxed">
-              Sri Amman Tiles is a trusted tiles and building materials store in Melur, serving customers across the region with premium tiles, granite, sanitary ware, and construction essentials. We bring futuristic designs at the best rates, with experienced staff and outstanding customer support. Well-experienced staffs, excellent customer service.
-            </p>
-
-            <ul className="space-y-4 mb-8">
-              <li className="flex items-start space-x-3">
-                <CheckCircle2 className="text-white shrink-0 mt-1" size={20} />
-                <span className="text-white/80">Started with a vision to eliminate long-distance travel for quality materials.</span>
-              </li>
-              <li className="flex items-start space-x-3">
-                <CheckCircle2 className="text-white shrink-0 mt-1" size={20} />
-                <span className="text-white/80">Direct billing from factories ensuring the best pricing for our customers.</span>
-              </li>
-              <li className="flex items-start space-x-3">
-                <CheckCircle2 className="text-white shrink-0 mt-1" size={20} />
-                <span className="text-white/80">A complete building solution under one roof.</span>
-              </li>
-            </ul>
-
-            <a href="#contact" className="inline-block relative group rounded-full p-[0.6px] bg-white/30 overflow-hidden">
-              <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[60%] h-[10px] bg-white/80 blur-md rounded-full"></div>
-              <div className="relative bg-white rounded-full px-[29px] py-[11px] shadow-[0_0_20px_rgba(255,255,255,0.2)]">
-                <span className="text-black text-[14px] font-medium">Visit Our Showroom</span>
-              </div>
-            </a>
+            {/* Gold accent bar */}
+            <div className="absolute -left-3 top-12 w-1 h-32 bg-gold-gradient rounded-full hidden lg:block" />
           </div>
-        </div>
+        </ScrollReveal3D>
 
-        {/* Stats Grid */}
-        <div className="mt-24 grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-8">
-          {[
-            { number: "15+", label: "Years of Service" },
-            { number: "100+", label: "Designs" },
-            { number: "1000+", label: "Successful Orders" },
-            { number: "5000+", label: "Trusted Clients" }
-          ].map((stat, idx) => (
-            <div key={idx} className="bg-white/5 border border-white/10 rounded-2xl p-6 text-center backdrop-blur-md shadow-lg hover:bg-white/10 transition-colors duration-300">
-              <div className="text-3xl md:text-4xl font-bold font-['Cinzel',serif] text-transparent bg-clip-text bg-gradient-to-r from-white to-white/60 mb-2">
-                {stat.number}
-              </div>
-              <div className="text-xs md:text-sm text-white/70 uppercase tracking-[2px] font-medium font-sans">
-                {stat.label}
-              </div>
-            </div>
-          ))}
-        </div>
+        {/* Content – slides in from right */}
+        <ScrollReveal3D direction="right" delay={0.15}>
+          <span className="section-label">Who We Are</span>
+
+          <h2 className="section-title mt-3 mb-6">
+            Melur's Most Trusted<br />
+            <span className="text-gold-gradient">Building Materials Store</span>
+          </h2>
+
+          <p className="section-subtitle mb-8">
+            Sri Amman Tiles is a trusted tiles and building materials showroom in Melur,
+            serving customers across the region with premium tiles, granite, sanitary ware,
+            and construction essentials — all at the best prices.
+          </p>
+
+          <ul className="space-y-4 mb-10">
+            {highlights.map((h, i) => (
+              <motion.li
+                key={i}
+                initial={{ opacity: 0, x: 30, rotateY: 8 }}
+                whileInView={{ opacity: 1, x: 0, rotateY: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: 0.3 + i * 0.13, duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+                style={{ transformPerspective: 600 }}
+                className="flex items-start gap-3"
+              >
+                <CheckCircle2 size={20} className="text-gold-500 shrink-0 mt-0.5" />
+                <span className="text-stone-600 text-sm md:text-base font-sans leading-relaxed">{h}</span>
+              </motion.li>
+            ))}
+          </ul>
+
+          <motion.button
+            onClick={() => scrollTo('#contact')}
+            whileHover={{ scale: 1.04, y: -2 }}
+            whileTap={{ scale: 0.97 }}
+            className="btn-gold inline-flex"
+          >
+            Visit Our Showroom
+            <ArrowRight size={16} />
+          </motion.button>
+        </ScrollReveal3D>
       </div>
-    </section>
-  );
-};
+
+      {/* Stats grid with staggered 3D zoom entrance */}
+      <div className="mt-20 lg:mt-28 grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6 perspective-wrap">
+        {stats.map((s, i) => (
+          <TiltCard key={i} intensity={8} lift={8}>
+            <motion.div
+              initial={{ opacity: 0, scale: 0.6, y: 40, rotateX: 25 }}
+              whileInView={{ opacity: 1, scale: 1, y: 0, rotateX: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: i * 0.1, duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
+              style={{ transformPerspective: 800 }}
+              className="group bg-white hover:bg-gold-50 border border-stone-100 hover:border-gold-200 rounded-2xl p-6 text-center transition-all duration-300 cursor-default shadow-depth relative overflow-hidden"
+            >
+              {/* Top shimmer — light source from above */}
+              <div className="absolute top-0 left-6 right-6 h-px bg-gradient-to-r from-transparent via-gold-300/50 to-transparent group-hover:via-gold-400/70 transition-all duration-300" />
+              <div className="text-3xl md:text-4xl font-display font-bold text-gold-600 mb-2">{s.number}</div>
+              <div className="text-xs md:text-sm text-stone-500 uppercase tracking-widest font-medium">{s.label}</div>
+            </motion.div>
+          </TiltCard>
+        ))}
+      </div>
+    </div>
+  </section>
+);
 
 export default WhoWeAre;

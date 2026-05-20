@@ -32,7 +32,6 @@ const Navbar = () => {
             </div>
             <div className="flex flex-col">
               <span className="text-xl font-bold font-serif text-primary leading-tight">Sri Amman Tiles</span>
-              <span className="text-xs font-tamil text-gray-600 font-medium">ஸ்ரீ அம்மன் டைல்ஸ்</span>
             </div>
           </div>
 

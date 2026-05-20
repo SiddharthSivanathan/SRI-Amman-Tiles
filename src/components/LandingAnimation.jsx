@@ -2,73 +2,63 @@ import React, { useEffect } from 'react';
 import { motion } from 'framer-motion';
 
 const LandingAnimation = ({ onComplete }) => {
-
   useEffect(() => {
-    // Show company name, hold it, then trigger completion to reveal the main page
-    const exitTimer = setTimeout(() => {
-      onComplete();
-    }, 3500); // 3.5 seconds total duration
-
-    return () => clearTimeout(exitTimer);
+    const t = setTimeout(onComplete, 2800);
+    return () => clearTimeout(t);
   }, [onComplete]);
 
   return (
-    <motion.div 
-      className="fixed inset-0 z-[100] flex items-center justify-center bg-[#04060b] overflow-hidden"
+    <motion.div
       initial={{ opacity: 1 }}
-      exit={{ opacity: 0, filter: 'blur(10px)' }}
-      transition={{ duration: 1.2, ease: "easeInOut" }}
+      exit={{ opacity: 0, transition: { duration: 0.6 } }}
+      className="fixed inset-0 z-[200] flex flex-col items-center justify-center bg-stone-950"
     >
+      {/* Gold top line */}
       <motion.div
-        className="flex flex-col items-center"
-        initial={{ opacity: 0, scale: 0.9, filter: 'blur(15px)' }}
-        animate={{ opacity: 1, scale: 1, filter: 'blur(0px)' }}
-        transition={{ duration: 1.5, ease: "easeOut" }}
-      >
-        <div className="flex flex-col md:flex-row items-center gap-6 md:gap-8 mb-6">
-          <motion.div 
-            className="bg-white rounded-t-full rounded-b-sm overflow-hidden flex items-end justify-center shadow-[0_0_40px_rgba(255,255,255,0.15)]"
-            initial={{ y: 20 }}
-            animate={{ y: 0 }}
-            transition={{ duration: 1, delay: 0.2, ease: "easeOut" }}
-          >
-            <img 
-              src="/logo.png" 
-              alt="Sri Amman Tiles Logo" 
-              className="h-20 md:h-32 w-auto object-contain transform origin-bottom"
-              onError={(e) => {
-                e.target.style.display = 'none';
-              }}
-            />
-          </motion.div>
-          <div className="flex flex-col">
-            <span className="text-4xl md:text-7xl font-bold font-['Cinzel',serif] text-white tracking-widest text-center md:text-left drop-shadow-2xl">
-              SRI AMMAN
-            </span>
-            <span className="text-3xl md:text-6xl font-bold font-['Cinzel',serif] text-yellow-500 tracking-widest text-center md:text-left">
-              TILES
-            </span>
-          </div>
-        </div>
-        
-        <motion.div 
-          className="h-[2px] bg-gradient-to-r from-transparent via-white/50 to-transparent"
-          initial={{ width: 0, opacity: 0 }}
-          animate={{ width: "80%", opacity: 1 }}
-          transition={{ duration: 1.5, delay: 0.8, ease: "easeInOut" }}
-        />
+        initial={{ scaleX: 0 }}
+        animate={{ scaleX: 1 }}
+        transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
+        className="absolute top-0 left-0 w-full h-[3px] bg-gold-gradient origin-left"
+      />
 
-        <motion.span 
-          className="text-xs md:text-sm text-white/50 tracking-[0.5em] md:tracking-[0.8em] mt-6 uppercase font-medium"
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1, delay: 1.2 }}
-        >
-          Premium Luxury Showroom
-        </motion.span>
+      {/* Logo */}
+      <motion.div
+        initial={{ opacity: 0, scale: 0.8 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+        className="w-20 h-20 rounded-2xl bg-white/10 border border-white/20 flex items-center justify-center mb-6"
+      >
+        <img src="/logo.png" alt="Sri Amman Tiles" className="h-16 w-auto object-contain" onError={(e) => { e.target.style.display = 'none'; }} />
       </motion.div>
+
+      {/* Name */}
+      <motion.h1
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.4, duration: 0.7 }}
+        className="font-display text-3xl md:text-4xl text-white tracking-widest text-center"
+      >
+        SRI AMMAN TILES
+      </motion.h1>
+
+      <motion.p
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 0.7, duration: 0.6 }}
+        className="text-gold-400 text-sm tracking-[0.3em] uppercase mt-3 font-sans"
+      >
+        Premium Building Materials
+      </motion.p>
+
+      {/* Progress bar */}
+      <motion.div
+        initial={{ scaleX: 0 }}
+        animate={{ scaleX: 1 }}
+        transition={{ delay: 0.5, duration: 2, ease: 'linear' }}
+        className="absolute bottom-8 left-1/2 -translate-x-1/2 w-40 h-0.5 bg-gold-gradient origin-left rounded-full"
+      />
     </motion.div>
   );
-}
+};
 
 export default LandingAnimation;

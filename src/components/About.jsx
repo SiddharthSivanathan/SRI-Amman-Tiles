@@ -1,109 +1,149 @@
 import React from 'react';
 import { motion } from 'framer-motion';
+import { Award, Users, MapPin } from 'lucide-react';
 
-const About = () => {
-  return (
-    <section className="min-h-screen pt-10 pb-20 px-6 relative overflow-hidden font-['General_Sans',sans-serif] bg-transparent">
-      {/* Background decoration */}
-      <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-yellow-600/10 blur-[150px] rounded-full pointer-events-none"></div>
-      <div className="absolute bottom-0 left-0 w-[600px] h-[600px] bg-blue-600/10 blur-[150px] rounded-full pointer-events-none"></div>
+const fadeUp = {
+  hidden:   { opacity: 0, y: 40 },
+  visible:  { opacity: 1, y: 0, transition: { duration: 0.7, ease: [0.22, 1, 0.36, 1] } },
+};
 
-      <div className="container mx-auto max-w-5xl relative z-10">
-        
-        {/* Company Description Section */}
-        <div className="text-center mb-24">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="inline-block px-5 py-2 rounded-full border border-white/10 bg-white/5 backdrop-blur-md mb-6"
-          >
-            <span className="text-xs font-semibold tracking-[3px] text-yellow-500 uppercase">Our Story</span>
-          </motion.div>
+const About = () => (
+  <div className="bg-stone-50 min-h-screen">
 
-          <motion.h1 
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.1 }}
-            className="text-4xl md:text-6xl font-bold font-['Cinzel',serif] text-white tracking-wide mb-8 leading-tight"
-          >
-            Redefining Spaces With <br/> 
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-yellow-400 to-yellow-200">Uncompromising Quality</span>
-          </motion.h1>
-          
-          <motion.div 
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.2 }}
-            className="max-w-3xl mx-auto space-y-6 text-white/70 leading-[1.8] text-lg font-light"
-          >
-            <p>
-              Founded with a vision to redefine architectural beauty, <span className="text-white font-medium">Sri Amman Tiles</span> has grown into one of the most trusted destinations for premium tiles, granites, sanitary wares, and building materials in Melur and the surrounding regions.
-            </p>
-            <p>
-              With two well-established showrooms in different locations, we proudly serve a wide range of residential and commercial customers with excellence, reliability, and unmatched product quality. Over the years, we have built a strong reputation through our commitment to customer satisfaction, transparent business practices, and premium collections sourced from leading manufacturers across India.
-            </p>
-            <p>
-              We believe every space deserves a perfect balance of luxury, durability, and timeless elegance. Our carefully curated collections feature modern, classic, and contemporary designs that suit every style and budget. From stylish interiors to durable exterior solutions, we help customers transform their dream spaces into reality.
-            </p>
-            <p>
-              At Sri Amman Tiles, we are not just selling products — we are delivering trust, quality, innovation, and lasting value for every project we serve.
-            </p>
-          </motion.div>
+    {/* Hero banner */}
+    <div className="relative h-56 md:h-72 overflow-hidden">
+      <img
+        src="https://images.unsplash.com/photo-1615873968403-89e068629265?auto=format&fit=crop&q=80&w=1600"
+        alt="About Sri Amman Tiles"
+        className="w-full h-full object-cover"
+      />
+      <div className="absolute inset-0 bg-stone-900/60" />
+      <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-5">
+        <span className="text-xs font-bold tracking-[0.3em] text-gold-400 uppercase mb-3">Our Story</span>
+        <h1 className="font-display text-4xl md:text-5xl text-white">About Sri Amman Tiles</h1>
+      </div>
+      <div className="absolute bottom-0 left-0 w-full h-[2px] bg-gold-gradient" />
+    </div>
+
+    <div className="max-w-5xl mx-auto px-5 md:px-10 lg:px-16 py-16 md:py-24">
+
+      {/* Company description */}
+      <motion.div
+        variants={fadeUp}
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true }}
+        className="mb-20"
+      >
+        <span className="section-label">Who We Are</span>
+        <h2 className="section-title mt-3 mb-8 max-w-3xl">
+          Redefining Spaces With<br />
+          <span className="text-gold-gradient">Uncompromising Quality</span>
+        </h2>
+
+        <div className="space-y-5 text-stone-600 font-serif text-base md:text-lg leading-relaxed">
+          <p>
+            Founded with a vision to redefine architectural beauty, <strong className="text-stone-900 font-semibold">Sri Amman Tiles</strong> has grown
+            into one of the most trusted destinations for premium tiles, granites, sanitary wares, and building
+            materials in Melur and the surrounding regions.
+          </p>
+          <p>
+            With two well-established showrooms in different locations, we proudly serve a wide range of residential
+            and commercial customers with excellence, reliability, and unmatched product quality.
+          </p>
+          <p>
+            We believe every space deserves a perfect balance of luxury, durability, and timeless elegance.
+            Our carefully curated collections feature modern, classic, and contemporary designs that suit every
+            style and budget.
+          </p>
+          <p>
+            At Sri Amman Tiles, we are not just selling products — we are delivering trust, quality, innovation,
+            and lasting value for every project we serve.
+          </p>
         </div>
+      </motion.div>
 
-        {/* Divider */}
-        <div className="w-full h-[1px] bg-gradient-to-r from-transparent via-white/10 to-transparent mb-24"></div>
+      {/* Stats */}
+      <motion.div
+        variants={{ hidden: {}, visible: { transition: { staggerChildren: 0.1 } } }}
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true }}
+        className="grid grid-cols-3 gap-4 md:gap-8 mb-20"
+      >
+        {[
+          { icon: Award, num: '15+', label: 'Years in Business' },
+          { icon: Users, num: '5,000+', label: 'Happy Clients' },
+          { icon: MapPin, num: '2',    label: 'Showroom Locations' },
+        ].map((s, i) => {
+          const Icon = s.icon;
+          return (
+            <motion.div
+              key={i}
+              variants={fadeUp}
+              className="bg-white rounded-2xl border border-stone-100 shadow-soft p-6 text-center"
+            >
+              <Icon size={24} className="text-gold-500 mx-auto mb-3" strokeWidth={1.5} />
+              <div className="font-display text-3xl font-bold text-stone-900 mb-1">{s.num}</div>
+              <div className="text-xs text-stone-400 uppercase tracking-widest">{s.label}</div>
+            </motion.div>
+          );
+        })}
+      </motion.div>
 
-        {/* Founder Section */}
-        <motion.div 
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.3 }}
-          className="relative rounded-[32px] overflow-hidden bg-gradient-to-b from-white/[0.08] to-transparent border border-white/10 p-[1px] shadow-[0_0_50px_rgba(0,0,0,0.3)]"
-        >
-          <div className="bg-[#04060b]/90 backdrop-blur-xl rounded-[31px] p-8 md:p-14 relative overflow-hidden flex flex-col md:flex-row gap-12 items-center">
-            
-            {/* Subtle inner glow */}
-            <div className="absolute top-1/2 left-1/4 -translate-y-1/2 w-64 h-64 bg-yellow-500/10 blur-[80px] rounded-full pointer-events-none"></div>
+      {/* Divider */}
+      <div className="w-full h-px bg-stone-200 mb-20" />
 
-            {/* Founder Image */}
-            <div className="w-48 h-48 md:w-64 md:h-64 shrink-0 rounded-full overflow-hidden border border-white/10 shadow-[0_0_40px_rgba(234,179,8,0.15)] relative z-10 p-2 bg-white/5 backdrop-blur-md">
-              <img 
-                src="/founder.png" 
-                alt="Chandra Kumar - Founder" 
-                className="w-full h-full object-cover rounded-full"
+      {/* Founder section */}
+      <motion.div
+        variants={fadeUp}
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true }}
+        className="bg-white rounded-2xl border border-stone-100 shadow-card overflow-hidden"
+      >
+        {/* Gold top accent */}
+        <div className="h-[3px] w-full bg-gold-gradient" />
+
+        <div className="p-8 md:p-12 flex flex-col md:flex-row gap-10 items-center md:items-start">
+          {/* Founder photo */}
+          <div className="shrink-0">
+            <div className="w-40 h-40 md:w-52 md:h-52 rounded-2xl overflow-hidden border-4 border-stone-100 shadow-card">
+              <img
+                src="/founder.png"
+                alt="Chandra Kumar – Founder"
+                className="w-full h-full object-cover"
               />
             </div>
-            
-            {/* Founder Content */}
-            <div className="space-y-6 relative z-10 text-center md:text-left flex-1">
-              <div>
-                <h3 className="text-3xl md:text-4xl font-bold text-white mb-2 font-['Cinzel',serif]">Chandra Kumar</h3>
-                <p className="text-yellow-500 text-sm font-semibold tracking-[2px] uppercase">Sri Amman Group Of Companies</p>
-              </div>
-              
-              <div className="space-y-4 text-white/70 leading-[1.8] font-light">
-                <p>
-                  I am Chandr Kumar, born in the small village of Boothamangalam in Madurai District, Tamil Nadu. I completed my schooling at SVK Higher Secondary School, Thekkur, in Sivagangai District, and pursued my graduation in Melur, Madurai District.
-                </p>
-                <p>
-                  I am proud to come from an agricultural family, which instilled in me the values of hard work, dedication, and perseverance from an early age.
-                </p>
-                <p>
-                  Since 2015, I have been successfully running my company across two different locations, leading and managing a team of more than 20 skilled staff members. With extensive experience in tiles and granites across the South Zone, I have built a strong reputation for quality, trust, and customer satisfaction in the industry.
-                </p>
-                <p>
-                  Today, our mission is not only to grow as a successful business but also to create value for customers by offering durable, elegant, and modern solutions for homes and commercial spaces. With passion, experience, and a customer-first approach, we continue to move forward towards greater excellence and innovation in the industry.
-                </p>
-              </div>
-            </div>
-
           </div>
-        </motion.div>
 
-      </div>
-    </section>
-  );
-};
+          {/* Founder content */}
+          <div className="flex-1">
+            <span className="section-label">Meet The Founder</span>
+            <h3 className="font-display text-2xl md:text-3xl text-stone-900 mt-2 mb-1">Chandra Kumar</h3>
+            <p className="text-gold-600 text-sm font-semibold tracking-wide uppercase mb-5">Sri Amman Group Of Companies</p>
+
+            <div className="space-y-4 text-stone-600 font-serif text-base leading-relaxed">
+              <p>
+                Born in the village of Boothamangalam in Madurai District, Chandra Kumar completed his schooling
+                at SVK Higher Secondary School, Thekkur, and his graduation in Melur. Coming from an agricultural
+                family, he was instilled with the values of hard work and perseverance.
+              </p>
+              <p>
+                Since 2015, he has been successfully running Sri Amman Tiles across two locations, leading a team
+                of 20+ skilled staff members. With extensive experience in tiles and granites across South India,
+                he has built a strong reputation for quality, trust, and customer satisfaction.
+              </p>
+              <p>
+                Today, his mission is not only to grow a successful business, but to create lasting value for every
+                customer — through durable, elegant, and modern building solutions.
+              </p>
+            </div>
+          </div>
+        </div>
+      </motion.div>
+    </div>
+  </div>
+);
 
 export default About;

@@ -1,88 +1,111 @@
 import React from 'react';
-import { MapPin, Mail, Phone, Clock, Navigation } from 'lucide-react';
+import { motion } from 'framer-motion';
+import { MapPin, Mail, Phone, Clock, Navigation, ArrowRight } from 'lucide-react';
+import ScrollReveal3D from './ScrollReveal3D';
 
-const ContactInfoItem = ({ icon: Icon, title, children }) => (
-  <div className="flex items-start space-x-5 group cursor-default">
-    <div className="w-14 h-14 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center shrink-0 mt-1 group-hover:bg-white/10 transition-all duration-300 group-hover:scale-110 shadow-[0_0_15px_rgba(255,255,255,0.05)]">
-      <Icon size={24} className="text-white transition-colors duration-300" />
+const InfoItem = ({ icon: Icon, title, children }) => (
+  <div className="flex items-start gap-4 group">
+    <div className="w-11 h-11 rounded-xl bg-white/10 border border-white/20 flex items-center justify-center shrink-0 mt-0.5 group-hover:bg-gold-500/20 group-hover:border-gold-400/30 transition-all duration-300">
+      <Icon size={20} className="text-gold-300 group-hover:text-gold-200 transition-colors" />
     </div>
     <div>
-      <h4 className="text-sm font-bold tracking-wider text-white/50 uppercase mb-1">{title}</h4>
-      <div className="text-white text-base leading-relaxed font-medium">{children}</div>
+      <p className="text-xs font-bold tracking-[0.2em] uppercase text-stone-500 mb-1">{title}</p>
+      <div className="text-white text-sm leading-relaxed font-sans">{children}</div>
     </div>
   </div>
 );
 
-const Contact = () => {
-  return (
-    <section id="contact" className="py-24 lg:py-32 bg-transparent relative">
-      <div className="container mx-auto px-4 md:px-6">
+const Contact = () => (
+  <section id="contact" className="section-spacing bg-stone-50 relative overflow-hidden section-depth">
+    {/* Background floating tile shapes */}
+    <div className="absolute top-14 left-8 w-12 h-12 border border-gold-200/30 rounded-md animate-float-tile opacity-40 pointer-events-none" />
+    <div className="absolute bottom-12 right-8 w-10 h-10 border border-gold-300/25 rounded-sm animate-float-tile-alt opacity-35 pointer-events-none" style={{ animationDelay: '1.3s' }} />
 
-        {/* Section Header */}
-        <div className="text-center mb-16 lg:mb-24">
-          <p className="text-sm font-bold tracking-widest text-white/50 uppercase mb-3">Get In Touch</p>
-          <h2
-            className="text-4xl md:text-5xl font-medium tracking-tight text-transparent bg-clip-text inline-block"
-            style={{ backgroundImage: 'linear-gradient(144.5deg, #FFFFFF 28%, rgba(0, 0, 0, 0) 115%)' }}
-          >
-            Visit Our Showroom
-          </h2>
-          <div className="mt-6 w-24 h-1.5 bg-gradient-to-r from-white/20 to-white/60 mx-auto rounded-full"></div>
+    <div className="max-w-7xl mx-auto px-5 md:px-10 lg:px-16">
+
+      {/* Header */}
+      <ScrollReveal3D direction="up">
+        <div className="text-center mb-16">
+          <span className="section-label">Get In Touch</span>
+          <h2 className="section-title mt-3 mb-4">Visit Our Showroom</h2>
+          <div className="gold-line mx-auto mb-5" />
+          <p className="section-subtitle max-w-lg mx-auto">
+            Come experience our collection in person. Our experts are ready to help you find the perfect tiles for your dream space.
+          </p>
         </div>
+      </ScrollReveal3D>
 
-        {/* Premium Overlapping Layout */}
-        <div className="relative max-w-7xl mx-auto flex flex-col lg:flex-row items-center">
+      {/* Split layout */}
+      <div className="grid lg:grid-cols-5 gap-6 lg:gap-0 items-stretch rounded-2xl overflow-hidden shadow-float" style={{ boxShadow: '0 4px 12px rgba(28,25,23,0.04), 0 12px 32px rgba(28,25,23,0.08), 0 32px 72px rgba(28,25,23,0.10), 0 64px 120px rgba(28,25,23,0.06)' }}>
 
-          {/* Dark Floating Contact Card */}
-          <div className="w-full lg:w-5/12 z-20 relative lg:-mr-12 mb-10 lg:mb-0">
-            <div className="bg-white/5 rounded-[2rem] shadow-[0_0_20px_rgba(255,255,255,0.05)] p-10 lg:p-14 border border-white/10 relative overflow-hidden backdrop-blur-md">
-              {/* Decorative glows */}
-              <div className="absolute top-0 right-0 w-64 h-64 bg-white/10 rounded-full blur-3xl transform translate-x-1/2 -translate-y-1/2 pointer-events-none"></div>
-              <div className="absolute bottom-0 left-0 w-64 h-64 bg-white/5 rounded-full blur-3xl transform -translate-x-1/2 translate-y-1/2 pointer-events-none"></div>
+        {/* Dark panel */}
+        <ScrollReveal3D direction="left" delay={0} className="lg:col-span-2">
+          <div className="bg-stone-900 p-8 md:p-10 relative overflow-hidden h-full">
+            {/* Gold glow */}
+            <div className="absolute top-0 right-0 w-64 h-64 bg-gold-500/8 rounded-full blur-3xl translate-x-1/2 -translate-y-1/2 pointer-events-none" />
+            <div className="absolute bottom-0 left-0 w-48 h-48 bg-gold-500/5 rounded-full blur-2xl -translate-x-1/2 translate-y-1/2 pointer-events-none" />
+            {/* Floating tile shapes inside dark panel */}
+            <div className="absolute top-8 left-6 w-8 h-8 border border-gold-500/20 rotate-45 rounded-sm pointer-events-none animate-float-tile opacity-50" />
+            <div className="absolute bottom-24 right-6 w-6 h-6 border border-gold-400/15 rotate-45 rounded-sm pointer-events-none animate-float-tile-alt opacity-40" style={{ animationDelay: '2s' }} />
 
-              <h3 className="text-3xl font-medium text-white mb-10 relative z-10">Contact Details</h3>
+            {/* Gold top accent */}
+            <div className="absolute top-0 left-0 w-full h-[2px] bg-gold-gradient" />
 
-              <div className="space-y-10 relative z-10">
-                <ContactInfoItem icon={MapPin} title="Our Location">
-                  <p>Sri Amman Tiles</p>
-                  <p className="text-white/70 text-sm mt-1">Karungalakudi Rd, Melur, <br />Tamil Nadu 625101</p>
-                </ContactInfoItem>
+            <div className="relative z-10">
+              <h3 className="font-display text-2xl text-white mb-2">Contact Details</h3>
+              <p className="text-stone-400 text-sm mb-8 font-sans">Reach us anytime during working hours.</p>
 
-                <ContactInfoItem icon={Mail} title="Email Address">
-                  <a href="mailto:sriammangranitesandtiles@gmail.com" className="hover:text-white/80 transition-colors block">
+              <div className="space-y-7">
+                <InfoItem icon={MapPin} title="Location">
+                  <p className="text-white">Sri Amman Tiles</p>
+                  <p className="text-stone-400 mt-0.5">Karungalakudi Rd, Melur,<br />Tamil Nadu 625101</p>
+                </InfoItem>
+
+                <InfoItem icon={Mail} title="Email">
+                  <a href="mailto:sriammangranitesandtiles@gmail.com" className="text-gold-300 hover:text-gold-200 transition-colors break-all">
                     sriammangranitesandtiles@gmail.com
                   </a>
-                </ContactInfoItem>
+                </InfoItem>
 
-                <ContactInfoItem icon={Phone} title="Phone Numbers">
-                  <p className="hover:text-white/80 transition-colors cursor-pointer">
-                    <span className="text-white/50 text-sm mr-2">Tiles:</span> +91 99423 79987
+                <InfoItem icon={Phone} title="Phone">
+                  <p>
+                    <span className="text-stone-500 text-xs mr-1">Tiles:</span>
+                    <a href="tel:+919942379987" className="hover:text-gold-300 transition-colors">+91 99423 79987</a>
                   </p>
-                  <p className="hover:text-white/80 transition-colors cursor-pointer mt-2">
-                    <span className="text-white/50 text-sm mr-2">Sanitary:</span> +91 63835 01937
+                  <p className="mt-1">
+                    <span className="text-stone-500 text-xs mr-1">Sanitary:</span>
+                    <a href="tel:+916383501937" className="hover:text-gold-300 transition-colors">+91 63835 01937</a>
                   </p>
-                </ContactInfoItem>
+                </InfoItem>
 
-                <ContactInfoItem icon={Clock} title="Working Hours">
-                  <p>Monday - Sunday</p>
-                  <p className="text-white/70 mt-1">9:00 AM - 7:00 PM</p>
-                  <span className="inline-block px-3 py-1 bg-white/10 text-white/80 border border-white/20 rounded-full text-xs font-bold mt-3 uppercase tracking-wider">
-                    Sunday Holiday
+                <InfoItem icon={Clock} title="Working Hours">
+                  <p>Monday – Saturday</p>
+                  <p className="text-stone-400 mt-0.5">9:00 AM – 7:00 PM</p>
+                  <span className="inline-block mt-2 px-3 py-1 bg-stone-800 border border-stone-700 text-stone-400 rounded-full text-xs font-medium">
+                    Closed on Sundays
                   </span>
-                </ContactInfoItem>
+                </InfoItem>
               </div>
+
+              <motion.a
+                href="https://maps.google.com/maps?q=Melur,+Tamil+Nadu+625101"
+                target="_blank"
+                rel="noopener noreferrer"
+                whileHover={{ scale: 1.03, y: -2 }}
+                whileTap={{ scale: 0.97 }}
+                className="mt-10 flex items-center gap-2 w-full justify-center py-3.5 rounded-xl bg-gold-600 hover:bg-gold-500 text-white font-semibold text-sm transition-all duration-300 shadow-gold group"
+              >
+                <Navigation size={16} />
+                Open in Google Maps
+                <ArrowRight size={14} className="group-hover:translate-x-0.5 transition-transform" />
+              </motion.a>
             </div>
           </div>
+        </ScrollReveal3D>
 
-          {/* Large Map Container */}
-          <div className="w-full lg:w-7/12 h-[400px] lg:h-[550px] rounded-[2rem] overflow-hidden shadow-[0_0_20px_rgba(255,255,255,0.05)] relative z-10 border border-white/10">
-            <div className="absolute top-6 right-6 z-30">
-              <a href="https://maps.google.com/maps?q=Melur,%20Tamil%20Nadu%20625101" target="_blank" rel="noopener noreferrer" className="bg-black/60 backdrop-blur-md text-white border border-white/20 px-6 py-3 rounded-full shadow-lg font-bold text-sm flex items-center hover:bg-white/10 transition-colors duration-300 group">
-                <Navigation className="w-4 h-4 mr-2 group-hover:rotate-45 transition-transform" />
-                Open in Maps
-              </a>
-            </div>
-            {/* Real embedded Google Map using iframe with dark mode filter */}
+        {/* Map */}
+        <ScrollReveal3D direction="right" delay={0.15} className="lg:col-span-3">
+          <div className="h-[350px] lg:h-full relative overflow-hidden min-h-[350px]">
             <iframe
               src="https://maps.google.com/maps?q=Melur,%20Tamil%20Nadu%20625101&t=&z=14&ie=UTF8&iwloc=&output=embed"
               width="100%"
@@ -91,14 +114,14 @@ const Contact = () => {
               allowFullScreen=""
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
-              className="absolute inset-0 w-full h-full filter invert hue-rotate-180 contrast-125 opacity-80"
-            ></iframe>
+              className="absolute inset-0 w-full h-full"
+              title="Sri Amman Tiles Location"
+            />
           </div>
-
-        </div>
+        </ScrollReveal3D>
       </div>
-    </section>
-  );
-};
+    </div>
+  </section>
+);
 
 export default Contact;
