@@ -1,19 +1,19 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Star, ChevronLeft, ChevronRight, Quote } from 'lucide-react';
 import ScrollReveal3D from './ScrollReveal3D';
 
 const reviews = [
-  { name: 'Thavasimuthu',       initials: 'T',  rating: 5, color: 'bg-blue-500',    text: 'Amazing collection of tiles! Absolutely loved the showroom experience. The variety and quality are unmatched in this region.' },
-  { name: 'K. Subreem Khan',    initials: 'KS', rating: 5, color: 'bg-emerald-500', text: 'Customer support and staff performance is super. Very helpful and knowledgeable team. Highly recommended!' },
-  { name: 'Sri Amman Granites', initials: 'SG', rating: 5, color: 'bg-purple-500',  text: 'Well experienced staff guided me to pick the perfect granite for my home. Excellent service and great prices.' },
-  { name: 'Ramesh Kumar',       initials: 'RK', rating: 5, color: 'bg-gold-600',    text: 'Best tiles collection in Melur. Great prices and excellent quality. Will definitely visit again for my next project!' },
+  { name: 'Thavasimuthu',       initials: 'T',  rating: 5, color: '#1A4480',    text: 'Amazing collection of tiles! Absolutely loved the showroom experience. The variety and quality are unmatched in this region.' },
+  { name: 'K. Subreem Khan',    initials: 'KS', rating: 5, color: '#0E7490',    text: 'Customer support and staff performance is super. Very helpful and knowledgeable team. Highly recommended!' },
+  { name: 'Sri Amman Granites', initials: 'SG', rating: 5, color: '#6D28D9',    text: 'Well experienced staff guided me to pick the perfect granite for my home. Excellent service and great prices.' },
+  { name: 'Ramesh Kumar',       initials: 'RK', rating: 5, color: '#A67C35',    text: 'Best tiles collection in Melur. Great prices and excellent quality. Will definitely visit again for my next project!' },
 ];
 
 const StarRating = ({ count }) => (
   <div className="flex gap-0.5">
     {[...Array(count)].map((_, i) => (
-      <Star key={i} size={14} className="text-gold-500 fill-gold-500" />
+      <Star key={i} size={14} className="text-gold-400 fill-gold-400" />
     ))}
   </div>
 );
@@ -42,51 +42,39 @@ const Reviews = () => {
   };
 
   const variants = {
-    enter:  (d) => ({
-      opacity: 0,
-      x: d > 0 ? 80 : -80,
-      rotateY: d > 0 ? 15 : -15,
-      scale: 0.92,
-    }),
-    center: {
-      opacity: 1, x: 0, rotateY: 0, scale: 1,
-      transition: { duration: 0.65, ease: [0.16, 1, 0.3, 1] },
-    },
-    exit: (d) => ({
-      opacity: 0,
-      x: d > 0 ? -80 : 80,
-      rotateY: d > 0 ? -10 : 10,
-      scale: 0.93,
-      transition: { duration: 0.4 },
-    }),
+    enter:  (d) => ({ opacity: 0, x: d > 0 ? 80 : -80, rotateY: d > 0 ? 12 : -12, scale: 0.93 }),
+    center: { opacity: 1, x: 0, rotateY: 0, scale: 1, transition: { duration: 0.6, ease: [0.16, 1, 0.3, 1] } },
+    exit:   (d) => ({ opacity: 0, x: d > 0 ? -80 : 80, rotateY: d > 0 ? -8 : 8, scale: 0.94, transition: { duration: 0.35 } }),
   };
 
   const r = reviews[current];
 
   return (
-    <section className="section-spacing bg-white relative overflow-hidden section-depth">
-      {/* Background depth shapes */}
-      <div className="absolute top-12 left-8 w-10 h-10 border border-gold-200/35 rounded-md animate-float-tile opacity-45 pointer-events-none" />
-      <div className="absolute bottom-16 right-10 w-14 h-14 border border-gold-300/25 rounded-lg animate-float-tile-alt opacity-35 pointer-events-none" style={{ animationDelay: '2s' }} />
-      {/* Radial depth spotlight */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[500px] bg-gradient-radial from-gold-50/30 to-transparent pointer-events-none blur-2xl" />
+    <section
+      className="section-spacing relative overflow-hidden"
+      style={{ background: 'rgba(2,10,22,0.72)' }}
+    >
+      {/* Depth glow */}
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[700px] h-[500px] rounded-full blur-[140px] pointer-events-none"
+        style={{ background: 'radial-gradient(ellipse, rgba(6,182,212,0.05) 0%, transparent 70%)' }} />
 
-      <div className="max-w-5xl mx-auto px-5 md:px-10 lg:px-16">
+      {/* Bubbles */}
+      <div className="absolute top-16 left-10 w-3 h-3 rounded-full border border-cyan-400/18 animate-bubble pointer-events-none" />
+      <div className="absolute bottom-20 right-12 w-4 h-4 rounded-full border border-gold-400/12 animate-bubble-alt pointer-events-none" />
+
+      <div className="glass-card max-w-5xl mx-auto px-6 md:px-12 lg:px-16 py-12 md:py-16">
 
         {/* Header */}
         <ScrollReveal3D direction="up">
           <div className="text-center mb-16">
             <span className="section-label">Testimonials</span>
             <h2 className="section-title mt-3 mb-4">What Our Customers Say</h2>
-            <div className="gold-line mx-auto" />
+            <div className="cyan-line mx-auto" />
           </div>
         </ScrollReveal3D>
 
         {/* Card */}
-        <div
-          className="relative min-h-[270px] flex items-center perspective-wrap"
-          style={{ perspective: '1200px' }}
-        >
+        <div className="relative min-h-[270px] flex items-center" style={{ perspective: '1200px' }}>
           <AnimatePresence mode="wait" custom={direction}>
             <motion.div
               key={current}
@@ -98,9 +86,16 @@ const Reviews = () => {
               style={{ transformPerspective: 1200, willChange: 'transform, opacity' }}
               className="w-full"
             >
-              <div className="bg-white border border-stone-100 rounded-2xl p-8 md:p-12 shadow-depth flex flex-col md:flex-row gap-8 items-start relative overflow-hidden">
-                {/* Top shimmer */}
-                <div className="absolute top-0 left-12 right-12 h-px bg-gradient-to-r from-transparent via-gold-300/50 to-transparent" />
+              <div
+                className="rounded-2xl p-8 md:p-12 flex flex-col md:flex-row gap-8 items-start relative overflow-hidden"
+                style={{
+                  background: 'rgba(4,18,40,0.95)',
+                  border: '1px solid rgba(6,182,212,0.12)',
+                  boxShadow: '0 8px 48px rgba(1,8,16,0.6)',
+                }}
+              >
+                {/* Cyan top shimmer */}
+                <div className="absolute top-0 left-12 right-12 h-px" style={{ background: 'linear-gradient(90deg, transparent, rgba(6,182,212,0.35), transparent)' }} />
 
                 {/* Avatar */}
                 <div className="flex flex-col items-center text-center md:w-40 shrink-0">
@@ -108,25 +103,25 @@ const Reviews = () => {
                     initial={{ scale: 0.5, rotateY: -20 }}
                     animate={{ scale: 1, rotateY: 0 }}
                     transition={{ delay: 0.2, type: 'spring', damping: 14 }}
-                    style={{ transformPerspective: 600 }}
-                    className={`${r.color} w-16 h-16 rounded-2xl flex items-center justify-center text-white font-display text-xl font-bold mb-4 shadow-soft`}
+                    style={{ transformPerspective: 600, background: r.color, boxShadow: `0 4px 20px ${r.color}55` }}
+                    className="w-16 h-16 rounded-2xl flex items-center justify-center text-white font-display text-xl font-bold mb-4"
                   >
                     {r.initials}
                   </motion.div>
-                  <h4 className="font-semibold text-stone-900 text-sm mb-1.5">{r.name}</h4>
+                  <h4 className="font-semibold text-sm mb-1.5" style={{ color: '#ffffff' }}>{r.name}</h4>
                   <StarRating count={r.rating} />
                 </div>
 
                 {/* Divider */}
-                <div className="hidden md:block w-px bg-stone-200 self-stretch" />
+                <div className="hidden md:block w-px self-stretch" style={{ background: 'rgba(6,182,212,0.12)' }} />
 
                 {/* Text */}
                 <div className="flex-1">
-                  <Quote size={32} className="text-gold-200 mb-4" />
-                  <p className="text-stone-600 text-lg font-serif leading-relaxed italic">"{r.text}"</p>
+                  <Quote size={32} className="mb-4" style={{ color: 'rgba(6,182,212,0.25)' }} />
+                  <p className="text-lg font-serif leading-relaxed italic" style={{ color: 'rgba(184,214,238,0.80)' }}>"{r.text}"</p>
                   <div className="mt-5 flex items-center gap-2">
                     <GoogleIcon />
-                    <span className="text-xs text-stone-400 font-medium">Google Review</span>
+                    <span className="text-xs font-medium" style={{ color: 'rgba(6,182,212,0.5)' }}>Google Review</span>
                   </div>
                 </div>
               </div>
@@ -140,7 +135,10 @@ const Reviews = () => {
             onClick={() => go(-1)}
             whileHover={{ scale: 1.1 }}
             whileTap={{ scale: 0.95 }}
-            className="w-10 h-10 rounded-full border border-stone-200 hover:border-gold-400 hover:bg-gold-50 text-stone-500 hover:text-gold-600 flex items-center justify-center transition-all duration-200"
+            className="w-10 h-10 rounded-full flex items-center justify-center transition-all duration-200"
+            style={{ border: '1px solid rgba(6,182,212,0.18)', color: 'rgba(6,182,212,0.6)', background: 'rgba(6,182,212,0.04)' }}
+            onMouseEnter={e => { e.currentTarget.style.borderColor = 'rgba(6,182,212,0.45)'; e.currentTarget.style.color = '#22D3EE'; e.currentTarget.style.background = 'rgba(6,182,212,0.10)'; }}
+            onMouseLeave={e => { e.currentTarget.style.borderColor = 'rgba(6,182,212,0.18)'; e.currentTarget.style.color = 'rgba(6,182,212,0.6)'; e.currentTarget.style.background = 'rgba(6,182,212,0.04)'; }}
           >
             <ChevronLeft size={18} />
           </motion.button>
@@ -150,7 +148,10 @@ const Reviews = () => {
               <motion.button
                 key={i}
                 onClick={() => { setDirection(i > current ? 1 : -1); setCurrent(i); }}
-                animate={{ width: i === current ? 24 : 8, backgroundColor: i === current ? '#C09B52' : '#D6D3D1' }}
+                animate={{
+                  width: i === current ? 24 : 8,
+                  backgroundColor: i === current ? '#22D3EE' : 'rgba(6,182,212,0.20)',
+                }}
                 className="h-2 rounded-full"
               />
             ))}
@@ -160,7 +161,10 @@ const Reviews = () => {
             onClick={() => go(1)}
             whileHover={{ scale: 1.1 }}
             whileTap={{ scale: 0.95 }}
-            className="w-10 h-10 rounded-full border border-stone-200 hover:border-gold-400 hover:bg-gold-50 text-stone-500 hover:text-gold-600 flex items-center justify-center transition-all duration-200"
+            className="w-10 h-10 rounded-full flex items-center justify-center transition-all duration-200"
+            style={{ border: '1px solid rgba(6,182,212,0.18)', color: 'rgba(6,182,212,0.6)', background: 'rgba(6,182,212,0.04)' }}
+            onMouseEnter={e => { e.currentTarget.style.borderColor = 'rgba(6,182,212,0.45)'; e.currentTarget.style.color = '#22D3EE'; e.currentTarget.style.background = 'rgba(6,182,212,0.10)'; }}
+            onMouseLeave={e => { e.currentTarget.style.borderColor = 'rgba(6,182,212,0.18)'; e.currentTarget.style.color = 'rgba(6,182,212,0.6)'; e.currentTarget.style.background = 'rgba(6,182,212,0.04)'; }}
           >
             <ChevronRight size={18} />
           </motion.button>

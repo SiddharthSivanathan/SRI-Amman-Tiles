@@ -1,98 +1,171 @@
-import React from 'react';
 import { motion } from 'framer-motion';
-import { Grid3x3, Mountain, Bath, Zap, Droplets, Wrench, Palette, Lamp, DoorOpen, ArrowRight } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
+import {
+  Grid3x3, Mountain, Bath, Zap, Droplets, Wrench, ArrowRight, ChevronRight,
+} from 'lucide-react';
 import ScrollReveal3D from './ScrollReveal3D';
 import TiltCard from './TiltCard';
+import tilesMosaic  from '../assets/tiles-mosaic.png';
+import graniteImg   from '../assets/granite-levels.jpg';
+import sanitaryImg  from '../assets/sanitary-ware.webp';
 
-const products = [
-  { label: 'Tiles',             icon: Grid3x3, desc: 'Floor, Wall & Designer Tiles',   img: 'https://images.unsplash.com/photo-1620641622503-1cf270fe86d7?auto=format&fit=crop&q=80&w=500' },
-  { label: 'Granite & Kadappa', icon: Mountain, desc: 'Natural Stone Slabs',            img: 'https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&q=80&w=500' },
-  { label: 'Sanitary Ware',     icon: Bath,     desc: 'Premium Bathroom Fittings',      img: 'https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?auto=format&fit=crop&q=80&w=500' },
-  { label: 'Electrical',        icon: Zap,      desc: 'Switches, Wires & More',         img: 'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&q=80&w=500' },
-  { label: 'Plumbing',          icon: Droplets, desc: 'Pipes, Fittings & Tanks',        img: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&q=80&w=500' },
-  { label: 'Hardware',          icon: Wrench,   desc: 'Tools & Construction Hardware',  img: 'https://images.unsplash.com/photo-1504148455328-c376907d081c?auto=format&fit=crop&q=80&w=500' },
-  { label: 'Paints',            icon: Palette,  desc: 'Interior & Exterior Paints',     img: 'https://images.unsplash.com/photo-1562259949-e8e7689d7828?auto=format&fit=crop&q=80&w=500' },
-  { label: 'Lights & Fixtures', icon: Lamp,     desc: 'LED, Decorative & Panel Lights', img: 'https://images.unsplash.com/photo-1519710164239-da123dc03ef4?auto=format&fit=crop&q=80&w=500' },
-  { label: 'Doors & Wood',      icon: DoorOpen, desc: 'Doors, Frames & Woodwork',       img: 'https://images.unsplash.com/photo-1558618047-f4e60cdc8d7c?auto=format&fit=crop&q=80&w=500' },
+const CATEGORIES = [
+  {
+    slug: 'tiles',
+    label: 'Tiles',
+    icon: Grid3x3,
+    desc: 'Floor, Wall & Designer Tiles',
+    img: tilesMosaic,
+    count: '8 products',
+    accent: '#22D3EE',
+  },
+  {
+    slug: 'granite-kadappa',
+    label: 'Granite & Kadappa',
+    icon: Mountain,
+    desc: 'Natural Stone Slabs',
+    img: graniteImg,
+    count: '6 products',
+    accent: '#E8C97A',
+  },
+  {
+    slug: 'sanitary-ware',
+    label: 'Sanitary Ware',
+    icon: Bath,
+    desc: 'Premium Bathroom Fittings',
+    img: sanitaryImg,
+    count: '7 products',
+    accent: '#22D3EE',
+  },
+  {
+    slug: 'accessories',
+    label: 'Accessories',
+    icon: Wrench,
+    desc: 'Grouts, Adhesives & Waterproofing',
+    img: '/products/accessories-card.jpg',
+    count: '6 products',
+    accent: '#A78BFA',
+  },
 ];
 
-const ProductCard = ({ label, icon: Icon, img, desc, index }) => (
-  <TiltCard intensity={9} lift={10}>
+const CategoryCard = ({ cat, index, onClick }) => (
+  <TiltCard intensity={7} lift={10}>
     <motion.div
-      initial={{ opacity: 0, y: 60, rotateX: 26, scale: 0.84 }}
-      whileInView={{ opacity: 1, y: 0, rotateX: 0, scale: 1 }}
-      viewport={{ once: true, margin: '-60px' }}
+      initial={{ opacity: 0, y: 40, scale: 0.92 }}
+      whileInView={{ opacity: 1, y: 0, scale: 1 }}
+      viewport={{ once: true, margin: '-50px' }}
       transition={{
-        delay: (index % 3) * 0.08 + Math.floor(index / 3) * 0.06,
-        duration: 0.8,
+        delay: (index % 3) * 0.07 + Math.floor(index / 3) * 0.05,
+        duration: 0.7,
         ease: [0.16, 1, 0.3, 1],
       }}
-      style={{ transformPerspective: 900 }}
-      className="group card shadow-depth transition-all duration-400 cursor-pointer relative"
+      onClick={() => onClick(cat.slug)}
+      className="group ocean-card cursor-pointer relative overflow-hidden"
+      style={{ borderRadius: '1rem' }}
+      whileHover={{ y: -3 }}
     >
       {/* Image */}
       <div className="h-44 overflow-hidden relative">
         <img
-          src={img}
-          alt={label}
-          className="w-full h-full object-cover group-hover:scale-108 transition-transform duration-700"
-          style={{ '--tw-scale-x': 1.08, '--tw-scale-y': 1.08 }}
+          src={cat.img}
+          alt={cat.label}
+          className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+          style={{ objectPosition: 'center center' }}
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-stone-900/75 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+        {/* Gradient overlay */}
+        <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+          style={{ background: 'linear-gradient(to top, rgba(2,12,27,0.85) 0%, rgba(2,12,27,0.2) 60%, transparent 100%)' }} />
 
-        {/* Arrow badge */}
-        <motion.div
-          className="absolute bottom-3 right-3 w-9 h-9 rounded-full bg-gold-500 flex items-center justify-center opacity-0 group-hover:opacity-100 translate-y-3 group-hover:translate-y-0 transition-all duration-350 shadow-gold"
+        {/* Product count badge */}
+        <div className="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[10px] font-bold tracking-wider"
+          style={{ background: 'rgba(1,8,16,0.92)', border: `1px solid ${cat.accent}30`, color: cat.accent }}>
+          {cat.count}
+        </div>
+
+        {/* Arrow badge on hover */}
+        <div
+          className="absolute bottom-3 right-3 w-9 h-9 rounded-full flex items-center justify-center opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300"
+          style={{ background: 'linear-gradient(135deg, #C09B52, #E8C97A)', boxShadow: '0 4px 16px rgba(192,155,82,0.40)' }}
         >
-          <ArrowRight size={14} className="text-white" />
-        </motion.div>
+          <ArrowRight size={14} style={{ color: '#020C1B' }} />
+        </div>
       </div>
 
       {/* Info */}
       <div className="p-5 flex items-center gap-4">
-        <div className="w-10 h-10 rounded-xl bg-gold-50 border border-gold-100 flex items-center justify-center shrink-0 group-hover:bg-gold-100 transition-colors duration-300">
-          <Icon size={18} className="text-gold-600" strokeWidth={1.5} />
+        <div
+          className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 transition-all duration-300 group-hover:scale-110"
+          style={{ background: `${cat.accent}12`, border: `1px solid ${cat.accent}22` }}
+        >
+          <cat.icon size={18} strokeWidth={1.5} style={{ color: cat.accent }} />
         </div>
-        <div>
-          <h3 className="font-semibold text-stone-900 text-sm md:text-base">{label}</h3>
-          <p className="text-stone-400 text-xs mt-0.5 font-sans">{desc}</p>
+        <div className="flex-1 min-w-0">
+          <h3 className="font-semibold text-sm md:text-base truncate" style={{ color: '#ffffff' }}>
+            {cat.label}
+          </h3>
+          <p className="text-xs mt-0.5 font-sans truncate" style={{ color: 'rgba(6,182,212,0.50)' }}>
+            {cat.desc}
+          </p>
         </div>
+        <ChevronRight size={15} className="shrink-0 opacity-0 group-hover:opacity-100 transition-opacity -translate-x-1 group-hover:translate-x-0 duration-200"
+          style={{ color: cat.accent }} />
       </div>
 
-      {/* Gold bottom sweep */}
-      <div className="h-0.5 w-0 group-hover:w-full bg-gold-gradient transition-all duration-450 ease-out" />
+      {/* Accent bottom sweep */}
+      <div className="h-0.5 w-0 group-hover:w-full transition-all duration-500 ease-out"
+        style={{ background: `linear-gradient(90deg, ${cat.accent}, ${cat.accent}80, ${cat.accent})` }} />
     </motion.div>
   </TiltCard>
 );
 
-const Products = () => (
-  <section id="products" className="section-spacing bg-white relative overflow-hidden section-depth">
-    {/* Floating tile shapes — background depth layer */}
-    <div className="absolute top-16 right-8 w-14 h-14 border border-gold-200/35 rounded-md animate-float-tile opacity-50 pointer-events-none" />
-    <div className="absolute bottom-20 left-6 w-10 h-10 border border-gold-300/25 rounded-sm animate-float-tile-alt opacity-40 pointer-events-none" style={{ animationDelay: '2.5s' }} />
-    <div className="absolute top-1/2 left-3 w-7 h-7 bg-gold-100/40 rounded animate-float-shape opacity-50 pointer-events-none" style={{ animationDelay: '1s' }} />
+const Products = () => {
+  const navigate = useNavigate();
 
-    <div className="max-w-7xl mx-auto px-5 md:px-10 lg:px-16">
+  return (
+    <section
+      id="products"
+      className="section-spacing relative overflow-hidden"
+      style={{ background: 'rgba(1,8,16,0.72)' }}
+    >
+      {/* Depth lighting */}
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[300px] rounded-full blur-[120px] pointer-events-none"
+        style={{ background: 'radial-gradient(ellipse, rgba(6,182,212,0.05) 0%, transparent 70%)' }} />
 
-      {/* Header */}
-      <ScrollReveal3D direction="up">
-        <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between mb-12 gap-4">
-          <div>
-            <span className="section-label">What We Offer</span>
-            <h2 className="section-title mt-2">Our Product Range</h2>
+      {/* Floating bubbles */}
+      <div className="absolute top-20 right-10 w-3 h-3 rounded-full border border-cyan-400/20 animate-bubble pointer-events-none" />
+      <div className="absolute bottom-20 left-8 w-4 h-4 rounded-full border border-gold-400/15 animate-bubble-alt pointer-events-none" />
+      <div className="absolute top-1/2 left-5 w-2 h-2 rounded-full bg-cyan-400/10 animate-bubble pointer-events-none" style={{ animationDelay: '1s' }} />
+
+      <div className="glass-card max-w-7xl mx-auto px-6 md:px-12 lg:px-16 py-12 md:py-16">
+
+        {/* Header */}
+        <ScrollReveal3D direction="up">
+          <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between mb-12 gap-4">
+            <div>
+              <span className="section-label">What We Offer</span>
+              <h2 className="section-title mt-2">Our Product Range</h2>
+              <p className="text-sm font-sans mt-3 max-w-md" style={{ color: 'rgba(184,214,238,0.50)' }}>
+                Click any category to explore all products with filters, search, and pricing.
+              </p>
+            </div>
+            <div className="cyan-line sm:mb-2" />
           </div>
-          <div className="gold-line sm:mb-2" />
-        </div>
-      </ScrollReveal3D>
+        </ScrollReveal3D>
 
-      {/* Grid */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 perspective-wrap">
-        {products.map((p, i) => (
-          <ProductCard key={p.label} {...p} index={i} />
-        ))}
+        {/* Grid — 4 cols desktop, 2 tablet, 1 mobile */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 perspective-wrap">
+          {CATEGORIES.map((cat, i) => (
+            <CategoryCard
+              key={cat.slug}
+              cat={cat}
+              index={i}
+              onClick={(slug) => navigate(`/categories/${slug}`)}
+            />
+          ))}
+        </div>
       </div>
-    </div>
-  </section>
-);
+    </section>
+  );
+};
 
 export default Products;
